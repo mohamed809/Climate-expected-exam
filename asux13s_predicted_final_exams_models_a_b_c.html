@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASUx13s Predicted Final Exams (Models A, B &amp; C)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.5); border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div id="header-badge" class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-600 to-teal-500 text-white flex items-center justify-center font-extrabold text-xs shadow-sm shrink-0">
+          ASU
+        </div>
+        <div class="min-w-0">
+          <h1 id="header-title" class="text-sm sm:text-base font-bold tracking-tight truncate">
+            ASUx13s Predicted Final Exams
+          </h1>
+          <p id="header-subtitle" class="text-xs text-slate-500 dark:text-slate-400 truncate">
+            Ain Shams University · Climate Change, Energy &amp; Water Issues
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <!-- Switch Model button (visible during quiz/results) -->
+        <button id="header-home-btn" class="hidden px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+          ← Models
+        </button>
+
+        <!-- Timer -->
+        <div id="timer-box" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold tabular-nums">
+          <svg class="w-4 h-4 text-teal-600 dark:text-teal-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span id="timer-display">60:00</span>
+          <button id="timer-toggle" class="ml-1 text-sky-600 dark:text-sky-400 hover:underline text-xs font-medium" title="Pause / Resume">Pause</button>
+          <button id="timer-reset" class="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-xs" title="Reset timer">Reset</button>
+        </div>
+
+        <!-- Mode Switcher (visible during quiz) -->
+        <button id="header-mode-btn" class="hidden px-3 py-1.5 rounded-xl text-xs font-semibold border border-sky-200 dark:border-sky-800 bg-sky-50 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900/60 transition">
+          Mode: Exam
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition" aria-label="Toggle theme">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- START / MODEL SELECTOR SCREEN -->
+    <section id="start-screen" class="max-w-4xl mx-auto">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-10">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-900/30 text-teal-700 dark:text-teal-300 text-xs font-semibold mb-4">
+          Ain Shams University · Faculty of Engineering · ASUx13s
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">
+          Predicted Final Exams (Models A, B &amp; C)
+        </h2>
+        <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base mb-6">
+          Choose a model below. Each contains <strong>50 English MCQs</strong> organized into 5 sections of 10 questions (Lectures 7, 8, 9, 10, plus core pre-midterm review from Lectures 1–6).
+        </p>
+
+        <!-- Model Selection -->
+        <div class="mb-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">1. Select Exam Model</div>
+          <div class="grid sm:grid-cols-3 gap-4">
+            <button type="button" data-model="A" class="model-card text-left p-5 rounded-2xl border-2 border-sky-600 bg-sky-50/70 dark:bg-sky-900/20 transition">
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-sky-600 text-white text-xs font-bold">Model A</span>
+                <span class="w-3 h-3 rounded-full bg-sky-600 model-dot"></span>
+              </div>
+              <p class="font-bold text-sm mb-1">Core Predicted Exam</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">50 MCQs</p>
+            </button>
+
+            <button type="button" data-model="B" class="model-card text-left p-5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-indigo-500 transition">
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">Model B</span>
+                <span class="w-3 h-3 rounded-full bg-slate-300 dark:bg-slate-600 model-dot"></span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">50 MCQs</p>
+            </button>
+
+            <button type="button" data-model="C" class="model-card text-left p-5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-teal-500 transition">
+              <div class="flex items-center justify-between mb-2">
+                <span class="px-2.5 py-0.5 rounded-lg bg-teal-600 text-white text-xs font-bold">Model C</span>
+                <span class="w-3 h-3 rounded-full bg-slate-300 dark:bg-slate-600 model-dot"></span>
+              </div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">50 MCQs</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode Selection -->
+        <div class="mb-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3">2. Choose Mode</div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <button type="button" data-mode="exam" class="mode-card text-left p-5 rounded-2xl border-2 border-sky-600 bg-sky-50/70 dark:bg-sky-900/20 transition">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-bold text-base">Exam Mode</span>
+                <span class="w-3 h-3 rounded-full bg-sky-600 mode-dot"></span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                Simulates the real final exam. Answers, score, and full explanations are revealed after you submit.
+              </p>
+            </button>
+
+            <button type="button" data-mode="practice" class="mode-card text-left p-5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 hover:border-teal-500 transition">
+              <div class="flex items-center justify-between mb-2">
+                <span class="font-bold text-base">Practice Mode</span>
+                <span class="w-3 h-3 rounded-full bg-slate-300 dark:bg-slate-600 mode-dot"></span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                Instant feedback and explanation right after picking an option to reinforce every concept.
+              </p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Timer Option -->
+        <label class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 mb-6 cursor-pointer">
+          <div>
+            <div class="font-semibold text-sm">Enable 60-minute countdown timer</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">Includes pause/resume, reset controls, and elapsed-time tracking</div>
+          </div>
+          <input id="enable-timer" type="checkbox" checked class="w-5 h-5 accent-sky-600 rounded" />
+        </label>
+
+        <button id="start-btn" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-600 to-teal-600 hover:from-sky-700 hover:to-teal-700 text-white font-bold text-base shadow-md transition">
+          Start Model A (50 Questions)
+        </button>
+      </div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quiz-screen" class="hidden">
+      <!-- Section Filter Tabs -->
+      <div class="flex gap-2 overflow-x-auto pb-2 mb-4 custom-scroll" id="section-tabs"></div>
+
+      <!-- Progress Bar -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-600 dark:text-slate-400 mb-2">
+          <span id="progress-text">Answered 0 of 50</span>
+          <span id="progress-pct" class="font-bold text-sky-600 dark:text-sky-400">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-600 to-teal-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-5 items-start">
+        <!-- Question Card -->
+        <div class="lg:col-span-8 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-5 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span id="q-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300">
+              Part A: Lecture 7
+            </span>
+            <button id="flag-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-amber-50 dark:hover:bg-amber-900/20 hover:border-amber-400 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/>
+              </svg>
+              <span id="flag-text">Flag for review</span>
+            </button>
+          </div>
+
+          <div class="flex items-start gap-3 mb-6">
+            <span id="q-number" class="shrink-0 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm flex items-center justify-center">
+              1
+            </span>
+            <h3 id="q-text" class="text-base sm:text-lg font-semibold leading-relaxed"></h3>
+          </div>
+
+          <!-- Options -->
+          <div id="options-container" class="space-y-3 mb-6"></div>
+
+          <!-- Instant Feedback (Practice Mode) -->
+          <div id="feedback-box" class="hidden rounded-2xl p-4 border mb-6 text-sm"></div>
+
+          <!-- Controls -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <button id="prev-btn" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 transition">
+              ← Previous
+            </button>
+            <div class="flex items-center gap-2">
+              <button id="next-btn" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold transition">
+                Next →
+              </button>
+              <button id="submit-btn" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold transition">
+                Submit Exam
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question Navigator -->
+        <aside class="lg:col-span-4 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-sm font-bold">Question Navigator</h4>
+            <span id="nav-count" class="text-xs text-slate-500 dark:text-slate-400">50 items</span>
+          </div>
+          <div id="nav-grid" class="grid grid-cols-10 sm:grid-cols-10 lg:grid-cols-5 gap-1.5 mb-4 max-h-80 overflow-y-auto custom-scroll pr-1"></div>
+          <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-500 dark:text-slate-400 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sky-600"></span> Current</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-teal-500"></span> Answered</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> Correct</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500"></span> Wrong</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded border-2 border-amber-400 bg-white dark:bg-slate-900"></span> Flagged</div>
+            <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-700"></span> Unanswered</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="results-screen" class="hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div>
+            <span id="grade-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold mb-3"></span>
+            <h2 id="results-heading" class="text-2xl sm:text-3xl font-extrabold tracking-tight">Exam Results Summary</h2>
+            <p id="results-subtitle" class="text-sm text-slate-500 dark:text-slate-400 mt-1"></p>
+          </div>
+          <div class="flex items-center gap-5 sm:gap-7 flex-wrap">
+            <div class="text-center">
+              <div id="score-fraction" class="text-3xl sm:text-4xl font-extrabold text-sky-600 dark:text-sky-400">0/50</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Total Score</div>
+            </div>
+            <div class="text-center">
+              <div id="score-percent" class="text-3xl sm:text-4xl font-extrabold text-teal-600 dark:text-teal-400">0%</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Percentage</div>
+            </div>
+            <div class="text-center">
+              <div id="time-spent" class="text-2xl sm:text-3xl font-extrabold text-slate-700 dark:text-slate-200 tabular-nums">00:00</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 font-medium">Time Spent</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-slate-100 dark:border-slate-800">
+          <button id="retake-btn" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-semibold transition">
+            Retake Model
+          </button>
+          <button id="retry-wrong-btn" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold transition disabled:opacity-40">
+            Retry Wrong Questions
+          </button>
+          <button id="switch-model-btn" class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-sm font-semibold transition">
+            Switch Model (A / B / C)
+          </button>
+        </div>
+      </div>
+
+      <!-- Section Breakdown -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+        <h3 class="text-base font-bold mb-4">Per-Section Accuracy Breakdown</h3>
+        <div id="breakdown-grid" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+      </div>
+
+      <!-- Review List -->
+      <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h3 class="text-base font-bold">Detailed Answer Review</h3>
+          <div class="flex gap-2">
+            <button data-review="all" class="review-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-600 text-white">All</button>
+            <button data-review="wrong" class="review-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Wrong Only</button>
+            <button data-review="flagged" class="review-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Flagged</button>
+          </div>
+        </div>
+        <div id="review-list" class="space-y-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Submit Confirmation Modal -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 max-w-md w-full p-6 shadow-xl">
+      <h3 class="text-lg font-bold mb-2">Submit Exam?</h3>
+      <p id="confirm-text" class="text-sm text-slate-600 dark:text-slate-400 mb-6"></p>
+      <div class="flex justify-end gap-2">
+        <button id="cancel-submit" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold">Cancel</button>
+        <button id="confirm-submit" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold">Submit Now</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SECTIONS = [
+      { id: 'all', label: 'All (50)', short: 'All' },
+      { id: 'lec7', label: 'Part A: Lecture 7', short: 'Part A (L7)' },
+      { id: 'lec8', label: 'Part B: Lecture 8', short: 'Part B (L8)' },
+      { id: 'lec9', label: 'Part C: Lecture 9', short: 'Part C (L9)' },
+      { id: 'lec10', label: 'Part D: Lecture 10', short: 'Part D (L10)' },
+      { id: 'pre', label: 'Part E: Lectures 1–6', short: 'Part E (L1–6)' }
+    ];
+
+    const MODELS = {
+      A: {
+        name: 'Model A',
+        badge: 'SET A',
+        subtitle: 'Core Predicted Final Exam (50 MCQs)',
+        questions: [
+          // Part A (L7)
+          { id: 1, section: 'lec7', q: "Approximately what percentage of Earth's surface is covered by the global ocean?", options: { A: "50%", B: "71%", C: "85%", D: "97%" }, ans: "B", exp: "The global ocean covers ~71% of Earth's surface." },
+          { id: 2, section: 'lec7', q: "Roughly what share of Earth's surface water is contained in the oceans?", options: { A: "71%", B: "77%", C: "85%", D: "97%" }, ans: "D", exp: "Oceans contain ~97% of Earth's total surface water." },
+          { id: 3, section: 'lec7', q: "Which pair accurately reflects ocean fluxes in the water cycle?", options: { A: "50% evaporation; 50% rainfall", B: "77% evaporation; 85% rainfall", C: "85% evaporation; 77% rainfall", D: "97% evaporation; 71% rainfall" }, ans: "C", exp: "85% of surface evaporation and 77% of surface rainfall occur over the oceans." },
+          { id: 4, section: 'lec7', q: "Which step of the water cycle acts as the natural purifying process by leaving salts behind?", options: { A: "Condensation", B: "Infiltration", C: "Evaporation", D: "Surface runoff" }, ans: "C", exp: "Evaporation lifts water vapor while leaving salts and impurities behind." },
+          { id: 5, section: 'lec7', q: "In a watershed, P = 150 mm, Q = 40 mm, I = 25 mm, and E = 55 mm. What is ΔS?", options: { A: "30 mm", B: "-30 mm", C: "85 mm", D: "110 mm" }, ans: "A", exp: "ΔS = 150 - 40 - 25 - 55 = 30 mm." },
+          { id: 6, section: 'lec7', q: "A cloud condenses at 5 g/m³·h. How much water condenses in 2,000 m³ over 4 hours?", options: { A: "20 kg", B: "40 kg", C: "80 kg", D: "40,000 kg" }, ans: "B", exp: "5 × 2000 × 4 = 40,000 g = 40 kg." },
+          { id: 7, section: 'lec7', q: "Over a year, 400 mm evaporates from lakes covering 50 km². What is the evaporated volume?", options: { A: "2×10⁶ m³", B: "20×10⁶ m³", C: "200×10⁶ m³", D: "40×10⁶ m³" }, ans: "B", exp: "0.4 m × (50 × 10⁶ m²) = 20 × 10⁶ m³." },
+          { id: 8, section: 'lec7', q: "True or False: Evaporation occurs only when water reaches 100°C.", options: { A: "True", B: "False", C: "Only over oceans", D: "Only in summer" }, ans: "B", exp: "Evaporation occurs at all temperatures; boiling is only at 100°C." },
+          { id: 9, section: 'lec7', q: "Which of the following is NOT a step in the water cycle?", options: { A: "Evaporation", B: "Precipitation", C: "Condensation", D: "Photosynthesis" }, ans: "D", exp: "Photosynthesis is a biological process, not a water cycle step." },
+          { id: 10, section: 'lec7', q: "Rising temperatures affect mountain glaciers primarily by:", options: { A: "Stopping downhill runoff permanently", B: "Accelerating melting and altering runoff timing/volume", C: "Converting them into saline water", D: "Eliminating downstream irrigation needs" }, ans: "B", exp: "Warming accelerates melting and shifts runoff timing and volume." },
+          // Part B (L8)
+          { id: 11, section: 'lec8', q: "For every 1°C of warming, atmospheric water-holding capacity increases by roughly:", options: { A: "2–3%", B: "5%", C: "7%", D: "15%" }, ans: "C", exp: "Clausius-Clapeyron relationship: ~7% more moisture per 1°C warming." },
+          { id: 12, section: 'lec8', q: "Annual precipitation rises from 800 mm to 880 mm. What is the percentage increase?", options: { A: "8%", B: "10%", C: "12%", D: "15%" }, ans: "B", exp: "(880 - 800) / 800 × 100% = 10%." },
+          { id: 13, section: 'lec8', q: "A region has E0 = 4 mm/day at 25°C. With a 10% increase per 1°C, what is E at 27°C?", options: { A: "4.4 mm/day", B: "4.8 mm/day", C: "5.2 mm/day", D: "4.2 mm/day" }, ans: "B", exp: "ΔT = 2°C → +20% → 4 × 1.2 = 4.8 mm/day." },
+          { id: 14, section: 'lec8', q: "A watershed receives 120 mm precipitation, E = 30 mm, Q = 20 mm, and I = 0 mm. What is ΔS?", options: { A: "50 mm", B: "70 mm", C: "-70 mm", D: "90 mm" }, ans: "B", exp: "ΔS = 120 - 30 - 20 - 0 = 70 mm." },
+          { id: 15, section: 'lec8', q: "Which type of flooding results directly from intense rainfall exceeding ground infiltration or drainage capacity?", options: { A: "Fluvial flooding", B: "Pluvial flooding", C: "Glacial outburst", D: "Tidal bore" }, ans: "B", exp: "Pluvial flooding is surface-water flooding caused by intense rain." },
+          { id: 16, section: 'lec8', q: "Which type of flooding occurs when rivers overflow their channels?", options: { A: "Pluvial flooding", B: "Fluvial flooding", C: "Capillary flooding", D: "Perched flooding" }, ans: "B", exp: "Fluvial flooding occurs when rivers exceed channel capacity." },
+          { id: 17, section: 'lec8', q: "Over 14 days, S0 = 120 mm, P = 10 mm/day for 5 days, E = 4 mm/day for 14 days, and Q = 0. What is SF?", options: { A: "106 mm", B: "114 mm", C: "120 mm", D: "126 mm" }, ans: "B", exp: "120 + (10×5) - (4×14) = 120 + 50 - 56 = 114 mm." },
+          { id: 18, section: 'lec8', q: "How does warming create a positive feedback loop for drought?", options: { A: "Drier soil and less vegetation speed up evaporation", B: "Higher albedo blocks all rainfall", C: "Cold fronts stall over deserts", D: "Groundwater rises to the surface" }, ans: "A", exp: "Drier soil and reduced vegetation accelerate evaporation further." },
+          { id: 19, section: 'lec8', q: "Which factor is NOT a direct driver of higher evaporation rates?", options: { A: "Temperature rise", B: "Wind speed increase", C: "Changes in precipitation/moisture", D: "Higher surface albedo" }, ans: "D", exp: "Higher albedo reflects sunlight and cools the surface." },
+          { id: 20, section: 'lec8', q: "A small shift toward warmer average temperatures causes:", options: { A: "Fewer heatwaves", B: "Disproportionately more frequent and intense hot extremes", C: "Identical cold-day frequency", D: "Lower ocean heat content" }, ans: "B", exp: "Shifting the mean sharply increases the tail of hot extremes." },
+          // Part C (L9)
+          { id: 21, section: 'lec9', q: "What is the simplest control-volume water balance equation?", options: { A: "I + O = ΔS", B: "I - O = ΔS", C: "O - I = ΔS", D: "I / O = ΔS" }, ans: "B", exp: "Inflow minus Outflow equals Change in Storage." },
+          { id: 22, section: 'lec9', q: "Over what timescale should a basin water balance be evaluated to approach steady-state averages?", options: { A: "A single storm hour", B: "A short period", C: "A sufficiently long period", D: "One day" }, ans: "C", exp: "A sufficiently long period allows components to approach steady-state averages." },
+          { id: 23, section: 'lec9', q: "In P - Ro - G - E - T = ΔS, what does G represent?", options: { A: "Gross evaporation", B: "Net groundwater flow (Qin - Qout)", C: "Glacial melt", D: "Gravity drainage" }, ans: "B", exp: "G represents net groundwater flow." },
+          { id: 24, section: 'lec9', q: "For sandy strata with μ = 0.20 and Δh = +1 m, what is ΔS?", options: { A: "0.02 m", B: "0.20 m", C: "0.80 m", D: "2.0 m" }, ans: "B", exp: "ΔS = μ·Δh = 0.20 × 1 = 0.20 m." },
+          { id: 25, section: 'lec9', q: "Which soil/sediment material generally has the lowest effective porosity?", options: { A: "Coarse sand", B: "Gravelly sand", C: "Clay", D: "Medium gravel" }, ans: "C", exp: "Clay has the lowest effective porosity." },
+          { id: 26, section: 'lec9', q: "A 100 ha catchment receives 12 cm rain. What is the total rainfall volume?", options: { A: "12,000 m³", B: "120,000 m³", C: "1,200,000 m³", D: "120 m³" }, ans: "B", exp: "0.12 m × 100 × 10,000 m² = 120,000 m³." },
+          { id: 27, section: 'lec9', q: "If runoff volume is 43,200 m³ from 120,000 m³ of rainfall, what is the runoff coefficient?", options: { A: "0.24", B: "0.36", C: "0.64", D: "0.72" }, ans: "B", exp: "43,200 / 120,000 = 0.36." },
+          { id: 28, section: 'lec9', q: "Using the same volumes (P = 120,000 m³, Ro = 43,200 m³), what are the losses (L)?", options: { A: "43,200 m³", B: "76,800 m³", C: "86,400 m³", D: "163,200 m³" }, ans: "B", exp: "120,000 - 43,200 = 76,800 m³." },
+          { id: 29, section: 'lec9', q: "Daily storage updating follows:", options: { A: "Si = Si-1 - ΔS", B: "Si = Si-1 + ΔS", C: "Si = ΔS - Si-1", D: "Si = Si-1 × ΔS" }, ans: "B", exp: "Today's storage equals previous storage plus ΔS." },
+          { id: 30, section: 'lec9', q: "Which of the following is primarily an OUTFLOW component in a catchment water balance?", options: { A: "Snowmelt", B: "Water importation", C: "Evapotranspiration", D: "Surface water inflow" }, ans: "C", exp: "Evapotranspiration is a major outflow." },
+          // Part D (L10)
+          { id: 31, section: 'lec10', q: "Roughly what percentage of global freshwater withdrawals is used by agriculture?", options: { A: "30%", B: "50%", C: "70%", D: "90%" }, ans: "C", exp: "Agriculture accounts for ~70% of global freshwater use." },
+          { id: 32, section: 'lec10', q: "Producing 500,000 tons of wheat at 2 kWh/kg requires:", options: { A: "1 million kWh", B: "100 million kWh", C: "1 billion kWh", D: "10 billion kWh" }, ans: "C", exp: "500,000,000 kg × 2 kWh/kg = 1,000,000,000 kWh = 1 billion kWh." },
+          { id: 33, section: 'lec10', q: 'Which link exemplifies "Water for Energy"?', options: { A: "Pumping irrigation water", B: "Cooling thermoelectric power plants", C: "Transporting grain", D: "Fertilizer synthesis" }, ans: "B", exp: "Thermoelectric power plants require water for cooling." },
+          { id: 34, section: 'lec10', q: 'Which link exemplifies "Energy for Water"?', options: { A: "Hydropower generation", B: "Desalination and pumping", C: "Crop transpiration", D: "Soil erosion" }, ans: "B", exp: "Desalination and pumping consume substantial energy." },
+          { id: 35, section: 'lec10', q: "Drip irrigation can reduce water use compared with flood irrigation by up to:", options: { A: "10%", B: "25%", C: "50%", D: "95%" }, ans: "C", exp: "Drip irrigation cuts water use by up to ~50%." },
+          { id: 36, section: 'lec10', q: "Which is NOT listed among the main causes of water scarcity in the slides?", options: { A: "Climate change", B: "Population growth", C: "Plate tectonics", D: "Inefficient water management" }, ans: "C", exp: "Plate tectonics is not a cause of water scarcity." },
+          { id: 37, section: 'lec10', q: "Integrating solar/wind energy into desalination primarily helps by:", options: { A: "Increasing brine salinity", B: "Lowering carbon footprint and grid strain", C: "Eliminating membranes", D: "Raising feedwater temperature" }, ans: "B", exp: "Renewables reduce emissions and national grid pressure." },
+          { id: 38, section: 'lec10', q: "Which practice is a circular-economy approach in the nexus?", options: { A: "Single-use landfilling", B: "Biogas/digestate from agricultural waste", C: "Unlined canal seepage", D: "Open-pit coal mining" }, ans: "B", exp: "Biogas turns organic waste into fuel plus digestate fertilizer." },
+          { id: 39, section: 'lec10', q: "Nutrient recovery from wastewater (such as phosphorus) primarily:", options: { A: "Increases synthetic fertilizer demand", B: "Lowers input costs and nutrient pollution", C: "Stops all treatment steps", D: "Raises albedo" }, ans: "B", exp: "Recovery lowers fertilizer demand and reduces pollution." },
+          { id: 40, section: 'lec10', q: "Cold-chain infrastructure in food systems mainly reduces:", options: { A: "Spoilage and food waste", B: "Solar constant", C: "Soil porosity", D: "Runoff coefficient" }, ans: "A", exp: "Cold chains preserve food and cut post-harvest waste." },
+          // Part E (L1–L6)
+          { id: 41, section: 'pre', q: "What is the term for the reflectivity of Earth's surface, clouds, and aerosols?", options: { A: "Scattering", B: "Absorption", C: "Albedo", D: "Emissivity" }, ans: "C", exp: "Albedo measures reflectivity." },
+          { id: 42, section: 'pre', q: "On average, what percentage of incoming solar radiation is reflected back to space?", options: { A: "10%", B: "20%", C: "30%", D: "50%" }, ans: "C", exp: "~30% is reflected (20% clouds/atmosphere + 10% surface)." },
+          { id: 43, section: 'pre', q: "Which gas contributes most to the natural greenhouse effect?", options: { A: "CO₂", B: "CH₄", C: "N₂O", D: "H₂O vapor" }, ans: "D", exp: "Water vapor is the dominant natural greenhouse gas." },
+          { id: 44, section: 'pre', q: "Doubling CO₂ from 280 ppm to 560 ppm gives ΔF ≈:", options: { A: "1.91 W/m²", B: "3.71 W/m²", C: "5.35 W/m²", D: "2.80 W/m²" }, ans: "B", exp: "ΔF = 5.35 × ln(560/280) ≈ 3.71 W/m²." },
+          { id: 45, section: 'pre', q: "With ΔF = 1.5 W/m² and λ = 1.25 (W/m²)/°C, ΔT =", options: { A: "0.8°C", B: "1.2°C", C: "1.875°C", D: "2.4°C" }, ans: "B", exp: "ΔT = ΔF / λ = 1.5 / 1.25 = 1.2°C." },
+          { id: 46, section: 'pre', q: "What is the approximate natural greenhouse warming (ΔT = T_actual - T_e)?", options: { A: "15°C", B: "25°C", C: "33°C", D: "45°C" }, ans: "C", exp: "288 K - 255 K = 33 K (33°C)." },
+          { id: 47, section: 'pre', q: "Which heat-transfer mechanism dominates vertical air movement in the atmosphere?", options: { A: "Conduction", B: "Convection", C: "Radiation", D: "Sublimation" }, ans: "B", exp: "Warm air rises and cool air sinks via convection." },
+          { id: 48, section: 'pre', q: "Increased infrared emission as surface temperature rises is an example of:", options: { A: "Positive feedback", B: "Negative feedback", C: "Neutral feedback", D: "Forcing" }, ans: "B", exp: "More IR emission cools the planet (negative feedback)." },
+          { id: 49, section: 'pre', q: "Which gas has the highest 100-year GWP among these options?", options: { A: "CO₂", B: "CH₄", C: "N₂O", D: "CFC-12" }, ans: "D", exp: "CFC-12 has the highest 100-year GWP." },
+          { id: 50, section: 'pre', q: "What is the primary anthropogenic source of N₂O?", options: { A: "Agriculture and soil management", B: "Cement calcination", C: "Hydroelectric dams", D: "Volcanic vents" }, ans: "A", exp: "Agriculture and soil management are the main sources of N₂O." }
+        ]
+      },
+      B: {
+        name: 'Model B',
+        badge: 'SET B',
+        subtitle: 'Updated Predicted Final Exam (50 MCQs)',
+        questions: [
+          // Part A (L7)
+          { id: 1, section: 'lec7', q: "What percentage of Earth's total water is freshwater?", options: { A: "1%", B: "2.5%–3%", C: "10%", D: "25%" }, ans: "B", exp: "Only ~2.5%–3% of Earth's total water is freshwater." },
+          { id: 2, section: 'lec7', q: "Of Earth's total freshwater, approximately what percentage is locked in glaciers and ice caps?", options: { A: "30.1%", B: "50.0%", C: "68.7%", D: "96.5%" }, ans: "C", exp: "Glaciers and ice caps hold ~68.7% of freshwater." },
+          { id: 3, section: 'lec7', q: "Approximately what percentage of freshwater is stored in groundwater?", options: { A: "30.1% of freshwater", B: "30.1% of total global water", C: "68.7% of freshwater", D: "96.5% of total global water" }, ans: "A", exp: "Groundwater accounts for ~30.1% of freshwater." },
+          { id: 4, section: 'lec7', q: "In the evaporation formula E = k(Ps − Pa), what does Ps represent?", options: { A: "Actual vapor pressure in the air", B: "Saturation vapor pressure at the surface temperature", C: "Surface precipitation depth", D: "Soil porosity" }, ans: "B", exp: "Ps is the saturation vapor pressure at the surface temperature." },
+          { id: 5, section: 'lec7', q: "Why do all clouds NOT produce precipitation?", options: { A: "Clouds contain only nitrogen gas", B: "Water droplets are too small and light to overcome updraft forces", C: "Evaporation always exceeds condensation inside clouds", D: "Solar radiation stops droplets from falling" }, ans: "B", exp: "Small droplets stay suspended until they overcome updrafts." },
+          { id: 6, section: 'lec7', q: "A region has an annual evaporation height of 600 mm from lakes covering 20 km². What volume of water evaporates in one year?", options: { A: "1.2 × 10⁶ m³", B: "12 × 10⁶ m³", C: "120 × 10⁶ m³", D: "60 × 10⁶ m³" }, ans: "B", exp: "Volume = 20 × 10⁶ m² × 0.6 m = 12 × 10⁶ m³." },
+          { id: 7, section: 'lec7', q: "A cloud condenses water vapor at 4 g/m³/hr over a volume of 1,500 m³ for 5 hours. How much water condenses?", options: { A: "15 kg", B: "30 kg", C: "60 kg", D: "30,000 kg" }, ans: "B", exp: "4 × 1,500 × 5 = 30,000 g = 30 kg." },
+          { id: 8, section: 'lec7', q: "In a watershed, runoff Q = 45 mm, infiltration I = 25 mm, evapotranspiration E = 20 mm, and ΔS = 10 mm. What is precipitation P?", options: { A: "80 mm", B: "90 mm", C: "100 mm", D: "110 mm" }, ans: "C", exp: "P = Q + I + E + ΔS = 45 + 25 + 20 + 10 = 100 mm." },
+          { id: 9, section: 'lec7', q: "A rainwater harvesting roof has an area of 150 m² and annual rainfall is 600 mm. What volume is collected per year?", options: { A: "60 m³", B: "90 m³", C: "120 m³", D: "900 m³" }, ans: "B", exp: "V = 150 × 0.6 = 90 m³." },
+          { id: 10, section: 'lec7', q: "With every 1°C of global warming, global average precipitation is projected to increase by roughly:", options: { A: "0.5%", B: "2–3%", C: "7%", D: "15%" }, ans: "B", exp: "Global precipitation rises ~2–3% per 1°C warming." },
+          // Part B (L8)
+          { id: 11, section: 'lec8', q: "Which of the following is NOT listed as a main human-driven cause of climate change in Lecture 8?", options: { A: "Generating power", B: "Cutting down forests", C: "Producing food", D: "Ocean tides" }, ans: "D", exp: "Tides are gravitational, not a cause of climate change." },
+          { id: 12, section: 'lec8', q: "Under a 3°C global warming scenario, drought frequency is projected to double over nearly what share of the Mediterranean region?", options: { A: "5%", B: "15%", C: "25%", D: "50%" }, ans: "C", exp: "Nearly 25% of the Mediterranean region." },
+          { id: 13, section: 'lec8', q: "Limiting global warming to 1.5°C would still increase drought frequency over how much of the Mediterranean?", options: { A: "One-tenth", B: "One-third", C: "Two-thirds", D: "All of it" }, ans: "C", exp: "Two-thirds of the Mediterranean and one-third of the Atlantic region." },
+          { id: 14, section: 'lec8', q: "Approximately what fraction of water used globally by humans originates from groundwater?", options: { A: "Less than 5%", B: "About 10%", C: "More than one-third", D: "More than 90%" }, ans: "C", exp: "More than one-third originates from groundwater." },
+          { id: 15, section: 'lec8', q: "Which type of flooding is often caused by storm surges along shorelines?", options: { A: "Pluvial flooding", B: "Fluvial flooding", C: "Coastal flooding", D: "Flash soil flooding" }, ans: "C", exp: "Coastal flooding is commonly driven by storm surges." },
+          { id: 16, section: 'lec8', q: "A region currently gets 600 mm/yr of precipitation. Models predict a 15% increase. What is the future precipitation P'?", options: { A: "615 mm", B: "660 mm", C: "690 mm", D: "720 mm" }, ans: "C", exp: "P' = 600 × 1.15 = 690 mm." },
+          { id: 17, section: 'lec8', q: "Over 10 days, initial soil moisture is 100 mm, rain is 8 mm/day for 4 days, evapotranspiration is 5 mm/day for 10 days, and runoff is 0. What is final soil moisture?", options: { A: "82 mm", B: "92 mm", C: "108 mm", D: "118 mm" }, ans: "A", exp: "100 + 32 - 50 = 82 mm." },
+          { id: 18, section: 'lec8', q: "An initial evaporation rate of 5 mm/day at 20°C rises by 10% per 1°C. What is the new rate at 23°C?", options: { A: "5.5 mm/day", B: "6.0 mm/day", C: "6.5 mm/day", D: "7.5 mm/day" }, ans: "C", exp: "ΔT = 3°C → +30% → 5 + 1.5 = 6.5 mm/day." },
+          { id: 19, section: 'lec8', q: "How does warming affect deep ocean circulation/currents?", options: { A: "Warmer water becomes denser and sinks faster", B: "Warmer water and melting ice make surface water less cold and less likely to sink, slowing currents", C: "Salinity increases everywhere so currents double in speed", D: "Deep currents reverse direction every summer" }, ans: "B", exp: "Warming/freshening reduces sinking of cold water, slowing circulation." },
+          { id: 20, section: 'lec8', q: "Which consequence is directly linked to rising evaporative demand over land?", options: { A: "Increased groundwater recharge everywhere", B: "Reduced water available to replenish groundwater", C: "Lower surface temperatures", D: "Complete halt of transpiration" }, ans: "B", exp: "Higher evaporative demand limits percolation and groundwater recharge." },
+          // Part C (L9)
+          { id: 21, section: 'lec9', q: "The water balance equation is fundamentally based on which physical law?", options: { A: "Conservation of momentum", B: "Conservation of mass", C: "Stefan-Boltzmann law", D: "Ideal gas law" }, ans: "B", exp: "Hydrologic equilibrium is based on conservation of mass." },
+          { id: 22, section: 'lec9', q: "In the equation P − Ro − G − E − T = ΔS, the combination (G + E + T) is often called:", options: { A: "Inflow (I)", B: "Base flow", C: "Losses (L)", D: "Effective porosity (μ)" }, ans: "C", exp: "Water not available for runoff is grouped as losses, L." },
+          { id: 23, section: 'lec9', q: "Which of the following is considered a characteristic of the Water Balance Method?", options: { A: "Works only for global oceans", B: "Can solve for one unknown component if all others are known", C: "Only valid for 24-hour intervals", D: "Ignores storage changes" }, ans: "B", exp: "It can calculate one unknown term quantitatively when all other terms are known." },
+          { id: 24, section: 'lec9', q: "Which term describes the slow release of groundwater from the saturated zone into rivers, lakes, or oceans?", options: { A: "Overland flow", B: "Stormwater runoff", C: "Base flow", D: "Interception" }, ans: "C", exp: "Base flow is the portion of streamflow supplied by groundwater discharge." },
+          { id: 25, section: 'lec9', q: "What is Actual Evapotranspiration (AET)?", options: { A: "Maximum possible evaporation ignoring soil moisture", B: "Total water loss due to evaporation and transpiration based on available moisture", C: "Only transpiration from forests", D: "Condensation on plant leaves" }, ans: "B", exp: "AET depends on the actual moisture available." },
+          { id: 26, section: 'lec9', q: "Comparing the effective porosity of different soil and sediment types, which pair correctly identifies the materials with the HIGHEST and LOWEST effective porosity?", options: { A: "Highest: Clay | Lowest: Coarse sand", B: "Highest: Silt | Lowest: Medium sand", C: "Highest: Coarse sand | Lowest: Clay", D: "Highest: Sandy clay | Lowest: Fine gravel" }, ans: "C", exp: "Coarse sand has the highest mean effective porosity, while clay has the lowest." },
+          { id: 27, section: 'lec9', q: "A water table rises by 2.5 m in an aquifer with effective porosity μ = 0.16. What is ΔS?", options: { A: "0.25 m", B: "0.40 m", C: "0.64 m", D: "1.60 m" }, ans: "B", exp: "ΔS = μ·Δh = 0.16 × 2.5 = 0.40 m." },
+          { id: 28, section: 'lec9', q: "A catchment has area 50 ha (500,000 m²) and receives 8 cm of rain. What is the total rainfall volume?", options: { A: "4,000 m³", B: "40,000 m³", C: "400,000 m³", D: "80,000 m³" }, ans: "B", exp: "V = 0.08 × 500,000 = 40,000 m³." },
+          { id: 29, section: 'lec9', q: "Runoff flows at 2 m³/s for 5 hours from a catchment receiving 100,000 m³ of rain. What is the runoff volume?", options: { A: "10,000 m³", B: "18,000 m³", C: "36,000 m³", D: "72,000 m³" }, ans: "C", exp: "V_R = 2 × 3600 × 5 = 36,000 m³." },
+          { id: 30, section: 'lec9', q: "Using Q29 (V_P = 100,000 m³, V_R = 36,000 m³), what percentage of rainfall was used by other water-balance components (losses)?", options: { A: "36%", B: "50%", C: "64%", D: "72%" }, ans: "C", exp: "Losses = 100% − 36% = 64%." },
+          // Part D (L10)
+          { id: 31, section: 'lec10', q: 'What does the term "nexus" mean in the context of Lecture 10?', options: { A: "An isolated resource system", B: "A central connecting point where multiple systems meet and interact", C: "A desalination membrane", D: "A fossil fuel subsidy" }, ans: "B", exp: "A nexus is an interconnected, interdependent network where resources affect one another." },
+          { id: 32, section: 'lec10', q: 'Which statement best describes the "Water-Food-Energy Nexus"?', options: { A: "Managing water, food, and energy independently prevents conflicts", B: "Water, food, and energy are interconnected systems where changes in one affect the others", C: "Energy consumption has no direct impact on food or water systems", D: "Only agriculture depends on water and energy resources" }, ans: "B", exp: "The nexus emphasizes interdependence and cascading effects across all three systems." },
+          { id: 33, section: 'lec10', q: "Which of the following is an example of how energy is used for food?", options: { A: "Cooling thermoelectric power plants", B: "Generating hydroelectricity from dams", C: "Irrigation, processing, refrigeration, and transportation of crops", D: "Desalinating seawater for domestic drinking supply" }, ans: "C", exp: "Food systems require energy for irrigation, processing, cold storage, and transport." },
+          { id: 34, section: 'lec10', q: "A coal power plant uses 3,000 liters of water per MWh for cooling. If it produces 50,000 MWh/year, how much cooling water is used?", options: { A: "15 million liters", B: "150 million liters", C: "300 million liters", D: "1.5 billion liters" }, ans: "B", exp: "3,000 × 50,000 = 150,000,000 L = 150 million liters." },
+          { id: 35, section: 'lec10', q: "Pumping and distributing 1,000 L of irrigation water takes 1.5 kWh. How much energy is needed for 200,000 L?", options: { A: "150 kWh", B: "300 kWh", C: "450 kWh", D: "750 kWh" }, ans: "B", exp: "1.5 × 200,000 / 1,000 = 300 kWh." },
+          { id: 36, section: 'lec10', q: "A desalination plant requires 3 kWh per m³ of freshwater. How much energy is needed for 100,000 m³/day?", options: { A: "30,000 kWh", B: "300,000 kWh", C: "1,500,000 kWh", D: "3,000,000 kWh" }, ans: "B", exp: "3 × 100,000 = 300,000 kWh/day." },
+          { id: 37, section: 'lec10', q: "A family eats 2 kg of beef (30 kWh/kg) and 6 kg of vegetables (2 kWh/kg) per month. How much energy is used?", options: { A: "32 kWh", B: "60 kWh", C: "72 kWh", D: "84 kWh" }, ans: "C", exp: "2 × 30 + 6 × 2 = 60 + 12 = 72 kWh." },
+          { id: 38, section: 'lec10', q: "Greywater reuse systems in urban areas collect water primarily from:", options: { A: "Industrial chemical drains", B: "Sinks, showers, and washing machines", C: "Rainwater-free deserts", D: "Seawater intakes" }, ans: "B", exp: "Greywater is non-toilet domestic wastewater suitable for non-potable reuse." },
+          { id: 39, section: 'lec10', q: "Off-grid solar mini-grids in rural areas help the nexus mainly by:", options: { A: "Replacing drip irrigation with flood irrigation", B: "Providing reliable electricity for pumping, processing, and storage without grid access", C: "Increasing coal dependency", D: "Reducing crop yields" }, ans: "B", exp: "Decentralized renewables support energy, water access, and food security." },
+          { id: 40, section: 'lec10', q: "What secondary benefit comes from producing biogas from agricultural waste?", options: { A: "Digestate can be used as a soil fertilizer", B: "Increased methane venting", C: "Higher synthetic fertilizer demand", D: "Greater landfill overflow" }, ans: "A", exp: "Biogas systems yield renewable energy plus nutrient-rich digestate fertilizer." },
+          // Part E (L1–L6)
+          { id: 41, section: 'pre', q: "Which gas makes up about 78% of Earth's atmosphere?", options: { A: "Oxygen (O₂)", B: "Nitrogen (N₂)", C: "Argon (Ar)", D: "Carbon dioxide (CO₂)" }, ans: "B", exp: "N₂ ~78%, O₂ ~21%, Ar ~0.93%, CO₂ ~0.04%." },
+          { id: 42, section: 'pre', q: "What is the approximate percentage of incoming solar radiation absorbed by Earth's surface (out of total incoming)?", options: { A: "10%", B: "20%", C: "50%", D: "70%" }, ans: "C", exp: "20% absorbed by atmosphere, 50% absorbed by surface, 30% reflected." },
+          { id: 43, section: 'pre', q: "What is the average solar radiation reaching the top of Earth's atmosphere (solar constant S)?", options: { A: "240 W/m²", B: "340 W/m²", C: "1,000 W/m²", D: "1,361 W/m²" }, ans: "D", exp: "S = 1,361 W/m²." },
+          { id: 44, section: 'pre', q: "Using Stefan-Boltzmann law, what is Earth's effective radiating temperature without greenhouse gases (S=1361, α=0.3)?", options: { A: "245 K", B: "255 K", C: "273 K", D: "288 K" }, ans: "B", exp: "T_e ≈ 255 K (~33°C colder than actual 288 K)." },
+          { id: 45, section: 'pre', q: "In the Earth's energy balance, what happens to the planet's temperature when incoming absorbed solar radiation (I_in) exceeds outgoing infrared radiation (I_out)?", options: { A: "The planet cools until equilibrium is restored", B: "The planet warms until I_out rises to match I_in", C: "Earth's albedo permanently drops to zero", D: "Solar radiation stops reaching the surface" }, ans: "B", exp: "I_in > I_out creates a positive imbalance that warms the planet until I_out matches I_in." },
+          { id: 46, section: 'pre', q: "If 2020 observed GMST was 14.9°C and the 1951–1980 baseline average was 14.0°C, what is the anomaly?", options: { A: "−0.9°C", B: "+0.9°C", C: "+1.9°C", D: "+14.9°C" }, ans: "B", exp: "Anomaly = 14.9 − 14.0 = +0.9°C." },
+          { id: 47, section: 'pre', q: "Which IPCC scenario represents aggressive mitigation aiming to limit warming to 1.5–2°C?", options: { A: "RCP2.6", B: "RCP4.5", C: "RCP6.0", D: "RCP8.5" }, ans: "A", exp: "RCP2.6 is low-emission mitigation." },
+          { id: 48, section: 'pre', q: "Which heat-transfer equation represents conduction?", options: { A: "Q = hA(Ts − Ta)", B: "Q = kA(dT/dx)", C: "Q = εσ(Ts⁴ − Ta⁴)", D: "Q = mcΔT" }, ans: "B", exp: "Fourier's law of conduction: Q = kA(dT/dx)." },
+          { id: 49, section: 'pre', q: "Which of these has the highest relative contribution to the enhanced greenhouse effect?", options: { A: "CO₂ (~60%)", B: "CH₄ (~20%)", C: "N₂O (~6%)", D: "Ozone" }, ans: "A", exp: "CO₂ accounts for ~60% of the enhanced greenhouse effect." },
+          { id: 50, section: 'pre', q: "Which climate phenomenon results from large-scale shifts in Pacific Ocean surface currents affecting global weather?", options: { A: "El Niño / La Niña (ENSO)", B: "Albedo inversion", C: "Soil capillarity", D: "Urban heat island" }, ans: "A", exp: "ENSO drives interannual global weather variability." }
+        ]
+      },
+      C: {
+        name: 'Model C',
+        badge: 'SET C',
+        subtitle: 'Reviewed Final Exam — Balanced Part E (50 MCQs)',
+        questions: [
+          // Part A (L7)
+          { id: 1, section: 'lec7', q: "Which fraction of Earth's total water is freshwater?", options: { A: "~75%", B: "~25%", C: "~3%", D: "~12%" }, ans: "C", exp: "Only ~3% of Earth's total water is freshwater." },
+          { id: 2, section: 'lec7', q: "Which process returns water from plants' leaves to the atmosphere as vapor?", options: { A: "Infiltration", B: "Transpiration", C: "Percolation", D: "Base flow" }, ans: "B", exp: "Transpiration releases water vapor from plant leaves." },
+          { id: 3, section: 'lec7', q: "Where is the largest share of Earth's freshwater stored according to the lecture?", options: { A: "Rivers and lakes", B: "Soil moisture", C: "Glaciers and ice caps", D: "Atmosphere" }, ans: "C", exp: "Glaciers and ice caps store ~68.7% of freshwater." },
+          { id: 4, section: 'lec7', q: "In the equation E = k(Ps - Pa), what drives evaporation?", options: { A: "Saturation vapor pressure being lower than actual air vapor pressure", B: "Saturation vapor pressure exceeding actual air vapor pressure", C: "Zero wind speed", D: "Constant atmospheric pressure" }, ans: "B", exp: "Evaporation occurs when Ps > Pa." },
+          { id: 5, section: 'lec7', q: "Which factor determines whether precipitation falls as rain, sleet, or snow?", options: { A: "Ocean salinity", B: "Temperature of the cloud and surface below", C: "Soil porosity", D: "Solar constant" }, ans: "B", exp: "Cloud and air/surface temperature determine precipitation form." },
+          { id: 6, section: 'lec7', q: "In the watershed balance P = Q + I + E + ΔS, what does I represent?", options: { A: "Ice melt", B: "Infiltration", C: "Interception", D: "Irrigation return" }, ans: "B", exp: "I represents infiltration into the soil." },
+          { id: 7, section: 'lec7', q: "When does surface runoff typically increase the most?", options: { A: "When soil is dry and sandy", B: "When rainfall exceeds infiltration capacity or hits impervious surfaces", C: "When evapotranspiration is zero", D: "During winter dormancy" }, ans: "B", exp: "Excess rain over infiltration capacity or impervious surfaces drives runoff." },
+          { id: 8, section: 'lec7', q: "Which reservoir dominates global surface evaporation (~85%) and rainfall (~77%)?", options: { A: "Glaciers", B: "Groundwater", C: "Oceans", D: "Wetlands" }, ans: "C", exp: "Oceans dominate global evaporation and rainfall." },
+          { id: 9, section: 'lec7', q: "Which of the following is NOT one of the main societal uses of rivers listed in the slides?", options: { A: "Drinking water and irrigation", B: "Hydroelectric power generation", C: "Transporting food/materials", D: "Marine desalination" }, ans: "D", exp: "Marine desalination is an ocean/coastal process, not a river use." },
+          { id: 10, section: 'lec7', q: "Why do droplets inside most clouds not fall immediately as precipitation?", options: { A: "They are frozen solid", B: "Updraft forces keep small, low-mass droplets suspended", C: "Clouds contain no liquid water", D: "Gravity does not act above the tropopause" }, ans: "B", exp: "Updrafts suspend small droplets until they coalesce and grow heavier." },
+          // Part B (L8)
+          { id: 11, section: 'lec8', q: "Which flooding type is caused primarily by storm surges along coastlines?", options: { A: "Pluvial flooding", B: "Fluvial flooding", C: "Coastal flooding", D: "Perched flooding" }, ans: "C", exp: "Coastal flooding is driven by storm surges." },
+          { id: 12, section: 'lec8', q: "How does warming generally affect regions far from major storm tracks?", options: { A: "Higher rainfall and lower drought risk", B: "Reduced precipitation and higher drought risk", C: "Constant soil moisture", D: "Elimination of evaporation" }, ans: "B", exp: "Dry regions away from storm tracks experience less rain and higher drought risk." },
+          { id: 13, section: 'lec8', q: "Why does higher wind speed increase evaporation rates?", options: { A: "It lowers air temperature", B: "It increases turbulence and moisture removal at the surface", C: "It raises surface albedo", D: "It prevents condensation" }, ans: "B", exp: "Wind removes humid air above the surface, increasing the vapor pressure gradient." },
+          { id: 14, section: 'lec8', q: "In ΔS = P - E - Q (where Q is recharge/infiltration to groundwater), what happens to ΔS if E exceeds P?", options: { A: "ΔS is positive", B: "ΔS is negative (soil dries)", C: "ΔS equals P", D: "Recharge becomes negative" }, ans: "B", exp: "When evaporation exceeds precipitation, storage decreases (ΔS < 0)." },
+          { id: 15, section: 'lec8', q: "Which statement best describes how warming alters streamflow seasonality in snow-influenced basins?", options: { A: "Shifts peak flows earlier/alters timing and increases extremes", B: "Keeps monthly discharge identical year-round", C: "Stops all summer flow", D: "Eliminates flood peaks" }, ans: "A", exp: "Earlier snowmelt shifts peak runoff earlier and increases variability." },
+          { id: 16, section: 'lec8', q: "Which feedback amplifies drought in warming regions?", options: { A: "Higher soil moisture reduces runoff", B: "Drier soil and less vegetation accelerate evaporation", C: "Stronger cooling from clouds", D: "Increased glacier thickness" }, ans: "B", exp: "Drier soil and reduced plant cover create a positive drought feedback." },
+          { id: 17, section: 'lec8', q: "Why can warming slow or disrupt thermohaline ocean circulation?", options: { A: "Warmer, fresher surface water is less dense and less likely to sink", B: "Cold water expands and floats", C: "Salinity rises everywhere at the poles", D: "Wind stops completely" }, ans: "A", exp: "Less-dense surface water resists sinking, slowing deep circulation." },
+          { id: 18, section: 'lec8', q: "According to the temperature-distribution shift in Lecture 8, a small rise in mean temperature causes:", options: { A: "Fewer hot days", B: "A disproportionate jump in extreme heat events", C: "Identical cold-spell risk", D: "Lower average daily range" }, ans: "B", exp: "A small mean shift causes a large increase in hot extremes." },
+          { id: 19, section: 'lec8', q: "Which groundwater process is most directly limited by higher land-surface evaporative demand?", options: { A: "Subsurface recharge/percolation", B: "Tectonic uplift", C: "Tidal mixing", D: "Volcanic degassing" }, ans: "A", exp: "Higher evaporation leaves less water for percolation and recharge." },
+          { id: 20, section: 'lec8', q: "Which of the following is listed among the direct causes of climate change in Lecture 8?", options: { A: "Generating power and manufacturing", B: "Continental drift", C: "Lunar eclipses", D: "Orbiting comets" }, ans: "A", exp: "Generating power and manufacturing emit greenhouse gases." },
+          // Part C (L9)
+          { id: 21, section: 'lec9', q: "Which physical law underpins the hydrologic water balance equation?", options: { A: "Conservation of momentum", B: "Conservation of mass", C: "Snell's law", D: "Hooke's law" }, ans: "B", exp: "Water budgeting is a mass-balance equation." },
+          { id: 22, section: 'lec9', q: "Why is water budgeting useful for comparing two different basins?", options: { A: "It ignores soil and land use", B: "It quantifies effects of geology, soils, vegetation, and land use", C: "It replaces all field measurements", D: "It only applies to oceans" }, ans: "B", exp: "It quantifies how physical and land-use factors affect water partitioning." },
+          { id: 23, section: 'lec9', q: 'In a catchment water balance, which term represents "losses" not available for runoff in the slides?', options: { A: "P + Ro", B: "G + E + T", C: "Ro - P", D: "ΔS only" }, ans: "B", exp: "Losses L = G + E + T." },
+          { id: 24, section: 'lec9', q: "How does sediment sorting/uniformity affect effective porosity?", options: { A: "Uniform sediments generally have higher effective porosity than non-uniform ones", B: "Non-uniform sediments always double porosity", C: "Sorting has no effect", D: "Clay always exceeds gravel" }, ans: "A", exp: "Uniform sediments leave larger interconnected pore spaces." },
+          { id: 25, section: 'lec9', q: "Which outflow component represents human extraction from rivers, lakes, or aquifers?", options: { A: "Base flow", B: "Water withdrawals", C: "Interception", D: "Capillarity rise" }, ans: "B", exp: "Water withdrawals represent human abstractions." },
+          { id: 26, section: 'lec9', q: "Which inflow component represents engineered transfers across basins via canals or pipelines?", options: { A: "Snowmelt", B: "Importation of water", C: "Base flow", D: "Seepage" }, ans: "B", exp: "Importation brings water in from another basin." },
+          { id: 27, section: 'lec9', q: "What is the difference between infiltration and deep percolation?", options: { A: "Infiltration is surface runoff; percolation is evaporation", B: "Infiltration is entry into soil; percolation is deeper movement recharging aquifers", C: "Both occur only in rivers", D: "Percolation happens before rainfall" }, ans: "B", exp: "Infiltration enters the soil; percolation moves deeper to recharge aquifers." },
+          { id: 28, section: 'lec9', q: "In ΔS = μ·Δh, what does a fall in the water table (Δh < 0) indicate?", options: { A: "Net gain in groundwater storage", B: "Net depletion of groundwater storage", C: "Porosity became zero", D: "Steady-state equilibrium" }, ans: "B", exp: "Negative Δh means ΔS is negative (storage depletion)." },
+          { id: 29, section: 'lec9', q: "Which characteristic of the water balance method allows solving for a missing flux?", options: { A: "It only works at global scale", B: "If all other components are known, one unknown can be calculated", C: "It requires zero time interval", D: "It ignores storage changes" }, ans: "B", exp: "One unknown term can be solved when all other terms are known." },
+          { id: 30, section: 'lec9', q: "When a basin reaches long-term steady-state equilibrium, what approaches zero?", options: { A: "Precipitation (P)", B: "Net change in storage (ΔS)", C: "Evaporation (E)", D: "Runoff (Ro)" }, ans: "B", exp: "At steady state, net change in storage ΔS approaches zero." },
+          // Part D (L10)
+          { id: 31, section: 'lec10', q: "What happens when water, food, and energy sectors are managed strictly in isolation?", options: { A: "Guaranteed zero conflicts", B: "Higher risk of inefficiencies, trade-offs, and resource conflicts", C: "Lower energy demand automatically", D: "Complete elimination of waste" }, ans: "B", exp: "Siloed management creates trade-offs and inefficiencies across the nexus." },
+          { id: 32, section: 'lec10', q: "Which statement best describes the Water-Food-Energy Nexus?", options: { A: "Managing water, food, and energy independently prevents conflicts", B: "Interdependent systems where changes in one affect the others", C: "Energy use has no link to food or water", D: "Only agriculture relies on water and energy" }, ans: "B", exp: "The nexus describes interdependent resource systems." },
+          { id: 33, section: 'lec10', q: 'Which example illustrates "Energy for Food"?', options: { A: "Cooling a nuclear reactor", B: "Irrigation pumping, processing, refrigeration, and transport", C: "Natural river base flow", D: "Cloud albedo reflection" }, ans: "B", exp: "Food production requires energy at every stage." },
+          { id: 34, section: 'lec10', q: "Why is water critical for thermoelectric (coal, gas, nuclear) power generation?", options: { A: "Fuel combustion", B: "Cooling", C: "Grid transmission", D: "Transformer insulation" }, ans: "B", exp: "Thermoelectric plants rely on water for cooling." },
+          { id: 35, section: 'lec10', q: "Which precision-agriculture tool helps match irrigation to actual crop needs?", options: { A: "Soil moisture sensors, drones, and data analytics", B: "Unlined flood canals", C: "Open-pit mining", D: "Removing all vegetation" }, ans: "A", exp: "Sensors, drones, and analytics optimize water delivery." },
+          { id: 36, section: 'lec10', q: "What is a primary benefit of greywater reuse in cities?", options: { A: "Replaces all drinking water without treatment", B: "Conserves freshwater for potable use by supplying irrigation/non-potable needs", C: "Increases salinity of aquifers", D: "Eliminates sewage networks" }, ans: "B", exp: "Reusing greywater reduces demand on potable freshwater." },
+          { id: 37, section: 'lec10', q: "Why are off-grid solar mini-grids valuable for rural food systems?", options: { A: "They increase reliance on diesel imports", B: "They provide reliable power for pumping, processing, and cold storage", C: "They prevent crop transpiration", D: "They raise land albedo to 1.0" }, ans: "B", exp: "Decentralized solar powers rural water and food infrastructure." },
+          { id: 38, section: 'lec10', q: "What is the dual benefit of biogas production from agricultural residues?", options: { A: "Renewable energy plus digestate fertilizer/waste reduction", B: "Higher methane venting plus soil salinization", C: "Lower crop yields plus more landfilling", D: "Replacing all hydropower" }, ans: "A", exp: "Biogas delivers energy plus nutrient-rich digestate fertilizer." },
+          { id: 39, section: 'lec10', q: "How does cold-chain infrastructure support the nexus?", options: { A: "Increases post-harvest spoilage", B: "Cuts food waste, saving embedded water, energy, and land", C: "Lowers aquifer recharge", D: "Raises fossil fuel demand" }, ans: "B", exp: "Cold chains prevent spoilage and save embedded resources." },
+          { id: 40, section: 'lec10', q: "What is the main advantage of recovering phosphorus from wastewater?", options: { A: "Raises synthetic fertilizer costs", B: "Lowers fertilizer demand/costs and reduces nutrient pollution", C: "Stops water reuse", D: "Increases ocean acidification" }, ans: "B", exp: "Nutrient recovery lowers synthetic input demand and pollution." },
+          // Part E (L1–L6 — balanced: 6 numerical + 4 conceptual)
+          { id: 41, section: 'pre', q: "What is the key difference between weather and climate?", options: { A: "Weather is long-term; climate is daily", B: "Weather is short-term atmospheric conditions; climate is long-term averages/patterns", C: "Both mean identical 100-year averages", D: "Climate excludes precipitation" }, ans: "B", exp: "Weather is short-term; climate is long-term averages and patterns." },
+          { id: 42, section: 'pre', q: "If the observed global mean surface temperature in a given year is 14.9°C and the 1951–1980 baseline average is 14.0°C, what is the GMST anomaly?", options: { A: "-0.9°C", B: "0.9°C", C: "1.4°C", D: "28.9°C" }, ans: "B", exp: "Anomaly = 14.9 - 14.0 = 0.9°C." },
+          { id: 43, section: 'pre', q: "If Earth's albedo increases from 0.30 to 0.35 with a solar constant S = 1361 W/m², what is the new average absorbed solar radiation (I_in)?", options: { A: "221.2 W/m²", B: "238.2 W/m²", C: "245.0 W/m²", D: "340.3 W/m²" }, ans: "A", exp: "I_in = 1361 × (1 - 0.35) / 4 ≈ 221.2 W/m²." },
+          { id: 44, section: 'pre', q: "A lake surface of area A = 50 m² is at 298 K while the surrounding air is at 290 K. If the convective heat transfer coefficient is h = 15 W/m²·K, what is the rate of heat transfer by convection?", options: { A: "600 W", B: "3,000 W", C: "6,000 W", D: "12,000 W" }, ans: "C", exp: "Q = hA(Ts - Ta) = 15 × 50 × 8 = 6,000 W." },
+          { id: 45, section: 'pre', q: "In Earth's energy balance, what happens when incoming absorbed solar radiation (I_in) exceeds outgoing infrared radiation (I_out)?", options: { A: "The planet cools until equilibrium is restored", B: "The planet warms until I_out rises to match I_in", C: "Earth's albedo permanently drops to zero", D: "Solar radiation stops reaching the surface" }, ans: "B", exp: "A positive energy imbalance warms the planet until outgoing IR matches incoming absorbed energy." },
+          { id: 46, section: 'pre', q: "If the CO₂ concentration increases from 280 ppm to 420 ppm, what is the approximate radiative forcing (ΔF_CO₂)?", options: { A: "1.50 W/m²", B: "1.91 W/m²", C: "2.17 W/m²", D: "3.71 W/m²" }, ans: "C", exp: "ΔF = 5.35 × ln(420/280) ≈ 2.17 W/m²." },
+          { id: 47, section: 'pre', q: "A greenhouse gas forcing of ΔF = 2.5 W/m² acts on Earth with a climate sensitivity parameter λ = 1.25 (W/m²)/°C. What is the estimated temperature increase (ΔT)?", options: { A: "1.25°C", B: "2.00°C", C: "3.125°C", D: "3.75°C" }, ans: "B", exp: "ΔT = 2.5 / 1.25 = 2.00°C." },
+          { id: 48, section: 'pre', q: "Which aerosol type generally produces a warming effect by absorbing radiation?", options: { A: "Sulfate aerosols", B: "Black carbon (soot)", C: "Sea-salt spray", D: "Pure cloud droplets" }, ans: "B", exp: "Black carbon absorbs sunlight and warms the atmosphere." },
+          { id: 49, section: 'pre', q: "For CFC-12 with a radiative efficiency of 0.32×10⁻³ W/m²/ppb, what is the radiative forcing if its concentration rises from 0 ppb to 500 ppb?", options: { A: "0.016 W/m²", B: "0.16 W/m²", C: "1.60 W/m²", D: "16.0 W/m²" }, ans: "B", exp: "ΔF = 0.32×10⁻³ × 500 = 0.16 W/m²." },
+          { id: 50, section: 'pre', q: "In the Global Energy Budget (Lecture 6), roughly how is the ~30% reflected solar energy split?", options: { A: "5% clouds/air, 25% surface", B: "20% clouds/atmosphere, 10% surface", C: "30% atmosphere only", D: "15% clouds, 15% oceans" }, ans: "B", exp: "20% is reflected by clouds/atmosphere and 10% by Earth's surface." }
+        ]
+      }
+    };
+
+    const state = {
+      selectedModel: 'A',
+      mode: 'exam',
+      activeSection: 'all',
+      activeQuestions: [],
+      currentIdx: 0,
+      answers: {},
+      flagged: new Set(),
+      submitted: false,
+      reviewFilter: 'all',
+      timerEnabled: true,
+      secondsLeft: 60 * 60,
+      elapsedSeconds: 0,
+      timerPaused: false,
+      timerInterval: null
+    };
+
+    const $ = id => document.getElementById(id);
+
+    // Theme toggle
+    $('theme-toggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+    });
+
+    // Model selector cards
+    document.querySelectorAll('.model-card').forEach(card => {
+      card.addEventListener('click', () => {
+        state.selectedModel = card.dataset.model;
+        document.querySelectorAll('.model-card').forEach(c => {
+          const active = c.dataset.model === state.selectedModel;
+          const m = c.dataset.model;
+          c.classList.remove('border-sky-600', 'border-indigo-600', 'border-teal-600', 'bg-sky-50/70', 'bg-indigo-50/70', 'bg-teal-50/70', 'dark:bg-sky-900/20', 'dark:bg-indigo-900/20', 'dark:bg-teal-900/20', 'border-slate-200', 'dark:border-slate-700');
+          const dot = c.querySelector('.model-dot');
+          dot.classList.remove('bg-sky-600', 'bg-indigo-600', 'bg-teal-600', 'bg-slate-300', 'dark:bg-slate-600');
+          if (active) {
+            if (m === 'A') { c.classList.add('border-sky-600', 'bg-sky-50/70', 'dark:bg-sky-900/20'); dot.classList.add('bg-sky-600'); }
+            if (m === 'B') { c.classList.add('border-indigo-600', 'bg-indigo-50/70', 'dark:bg-indigo-900/20'); dot.classList.add('bg-indigo-600'); }
+            if (m === 'C') { c.classList.add('border-teal-600', 'bg-teal-50/70', 'dark:bg-teal-900/20'); dot.classList.add('bg-teal-600'); }
+          } else {
+            c.classList.add('border-slate-200', 'dark:border-slate-700');
+            dot.classList.add('bg-slate-300', 'dark:bg-slate-600');
+          }
+        });
+        $('start-btn').textContent = `Start Model ${state.selectedModel} (50 Questions)`;
+      });
+    });
+
+    // Mode selection cards
+    document.querySelectorAll('.mode-card').forEach(card => {
+      card.addEventListener('click', () => {
+        state.mode = card.dataset.mode;
+        document.querySelectorAll('.mode-card').forEach(c => {
+          const active = c.dataset.mode === state.mode;
+          c.classList.toggle('border-sky-600', active);
+          c.classList.toggle('bg-sky-50/70', active);
+          c.classList.toggle('dark:bg-sky-900/20', active);
+          c.classList.toggle('border-slate-200', !active);
+          c.classList.toggle('dark:border-slate-700', !active);
+          const dot = c.querySelector('.mode-dot');
+          dot.classList.toggle('bg-sky-600', active);
+          dot.classList.toggle('bg-slate-300', !active);
+          dot.classList.toggle('dark:bg-slate-600', !active);
+        });
+      });
+    });
+
+    function formatTime(s) {
+      const m = Math.floor(s / 60).toString().padStart(2, '0');
+      const sec = (s % 60).toString().padStart(2, '0');
+      return `${m}:${sec}`;
+    }
+
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      state.elapsedSeconds = 0;
+      if (!state.timerEnabled) {
+        $('timer-box').classList.add('hidden');
+        $('timer-box').classList.remove('flex');
+      } else {
+        $('timer-box').classList.remove('hidden');
+        $('timer-box').classList.add('flex');
+        $('timer-display').textContent = formatTime(state.secondsLeft);
+      }
+      state.timerInterval = setInterval(() => {
+        if (state.timerPaused || state.submitted) return;
+        state.elapsedSeconds++;
+        if (state.timerEnabled) {
+          state.secondsLeft--;
+          $('timer-display').textContent = formatTime(Math.max(0, state.secondsLeft));
+          if (state.secondsLeft <= 0) {
+            clearInterval(state.timerInterval);
+            finishExam();
+          }
+        }
+      }, 1000);
+    }
+
+    $('timer-toggle').addEventListener('click', () => {
+      state.timerPaused = !state.timerPaused;
+      $('timer-toggle').textContent = state.timerPaused ? 'Resume' : 'Pause';
+    });
+
+    $('timer-reset').addEventListener('click', () => {
+      state.secondsLeft = 60 * 60;
+      state.elapsedSeconds = 0;
+      state.timerPaused = false;
+      $('timer-toggle').textContent = 'Pause';
+      $('timer-display').textContent = formatTime(state.secondsLeft);
+    });
+
+    function goToHome() {
+      clearInterval(state.timerInterval);
+      $('quiz-screen').classList.add('hidden');
+      $('results-screen').classList.add('hidden');
+      $('header-mode-btn').classList.add('hidden');
+      $('header-home-btn').classList.add('hidden');
+      $('timer-box').classList.add('hidden');
+      $('timer-box').classList.remove('flex');
+      $('header-badge').textContent = 'ASU';
+      $('header-title').textContent = 'ASUx13s Predicted Final Exams';
+      $('header-subtitle').textContent = 'Ain Shams University · Climate Change, Energy & Water Issues';
+      $('start-screen').classList.remove('hidden');
+    }
+
+    $('header-home-btn').addEventListener('click', goToHome);
+    $('switch-model-btn').addEventListener('click', goToHome);
+
+    $('header-mode-btn').addEventListener('click', () => {
+      state.mode = state.mode === 'exam' ? 'practice' : 'exam';
+      $('header-mode-btn').textContent = `Mode: ${state.mode === 'exam' ? 'Exam' : 'Practice'}`;
+      renderQuestion();
+      renderNavigator();
+    });
+
+    function launchModel(questionsList) {
+      const m = MODELS[state.selectedModel];
+      state.timerEnabled = $('enable-timer').checked;
+      state.secondsLeft = 60 * 60;
+      state.timerPaused = false;
+      state.answers = {};
+      state.flagged.clear();
+      state.submitted = false;
+      state.activeSection = 'all';
+      state.activeQuestions = [...questionsList];
+      state.currentIdx = 0;
+
+      $('header-badge').textContent = m.badge;
+      $('header-title').textContent = `ASUx13s — ${m.name}`;
+      $('header-subtitle').textContent = m.subtitle;
+      $('header-home-btn').classList.remove('hidden');
+      $('header-mode-btn').classList.remove('hidden');
+      $('header-mode-btn').textContent = `Mode: ${state.mode === 'exam' ? 'Exam' : 'Practice'}`;
+
+      $('start-screen').classList.add('hidden');
+      $('results-screen').classList.add('hidden');
+      $('quiz-screen').classList.remove('hidden');
+
+      renderTabs();
+      renderQuestion();
+      renderNavigator();
+      updateProgress();
+      startTimer();
+    }
+
+    $('start-btn').addEventListener('click', () => {
+      launchModel(MODELS[state.selectedModel].questions);
+    });
+
+    function getFilteredQuestions() {
+      if (state.activeSection === 'all') return state.activeQuestions;
+      return state.activeQuestions.filter(q => q.section === state.activeSection);
+    }
+
+    function renderTabs() {
+      const container = $('section-tabs');
+      container.innerHTML = '';
+      SECTIONS.forEach(sec => {
+        const count = sec.id === 'all'
+          ? state.activeQuestions.length
+          : state.activeQuestions.filter(q => q.section === sec.id).length;
+        if (count === 0 && sec.id !== 'all') return;
+        const btn = document.createElement('button');
+        const active = state.activeSection === sec.id;
+        btn.className = `shrink-0 px-3.5 py-2 rounded-xl text-xs font-semibold transition border ${
+          active
+            ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
+            : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-sky-400'
+        }`;
+        btn.textContent = sec.id === 'all' ? `All (${count})` : `${sec.short} (${count})`;
+        btn.addEventListener('click', () => {
+          state.activeSection = sec.id;
+          state.currentIdx = 0;
+          renderTabs();
+          renderQuestion();
+          renderNavigator();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderQuestion() {
+      const list = getFilteredQuestions();
+      if (!list.length) return;
+      const item = list[state.currentIdx];
+      const secMeta = SECTIONS.find(s => s.id === item.section);
+
+      $('q-badge').textContent = secMeta ? secMeta.label : item.section;
+      $('q-number').textContent = item.id;
+      $('q-text').textContent = item.q;
+
+      const isFlagged = state.flagged.has(item.id);
+      $('flag-text').textContent = isFlagged ? 'Flagged' : 'Flag for review';
+      $('flag-btn').classList.toggle('bg-amber-50', isFlagged);
+      $('flag-btn').classList.toggle('dark:bg-amber-900/30', isFlagged);
+      $('flag-btn').classList.toggle('border-amber-400', isFlagged);
+      $('flag-btn').classList.toggle('text-amber-700', isFlagged);
+      $('flag-btn').classList.toggle('dark:text-amber-300', isFlagged);
+
+      const userAns = state.answers[item.id];
+      const showFeedback = state.mode === 'practice' && userAns;
+
+      const optContainer = $('options-container');
+      optContainer.innerHTML = '';
+      ['A', 'B', 'C', 'D'].forEach(key => {
+        const btn = document.createElement('button');
+        const selected = userAns === key;
+        const isCorrect = key === item.ans;
+
+        let classes = 'w-full text-left p-4 rounded-2xl border-2 flex items-start gap-3 transition ';
+        if (showFeedback) {
+          if (isCorrect) {
+            classes += 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/20 text-emerald-900 dark:text-emerald-200';
+          } else if (selected && !isCorrect) {
+            classes += 'border-rose-500 bg-rose-50 dark:bg-rose-900/20 text-rose-900 dark:text-rose-200';
+          } else {
+            classes += 'border-slate-200 dark:border-slate-700 opacity-75';
+          }
+        } else if (selected) {
+          classes += 'border-sky-600 bg-sky-50 dark:bg-sky-900/25';
+        } else {
+          classes += 'border-slate-200 dark:border-slate-700 hover:border-sky-400 dark:hover:border-sky-500';
+        }
+
+        btn.className = classes;
+        btn.innerHTML = `
+          <span class="shrink-0 w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center ${
+            showFeedback && isCorrect
+              ? 'bg-emerald-600 text-white'
+              : showFeedback && selected && !isCorrect
+              ? 'bg-rose-600 text-white'
+              : selected
+              ? 'bg-sky-600 text-white'
+              : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+          }">${key}</span>
+          <span class="text-sm sm:text-base leading-snug">${item.options[key]}</span>
+        `;
+        btn.addEventListener('click', () => {
+          state.answers[item.id] = key;
+          renderQuestion();
+          renderNavigator();
+          updateProgress();
+        });
+        optContainer.appendChild(btn);
+      });
+
+      const fb = $('feedback-box');
+      if (showFeedback) {
+        const correct = userAns === item.ans;
+        fb.classList.remove('hidden');
+        fb.className = `rounded-2xl p-4 border mb-6 text-sm ${
+          correct
+            ? 'bg-emerald-50 dark:bg-emerald-900/20 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200'
+            : 'bg-rose-50 dark:bg-rose-900/20 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200'
+        }`;
+        fb.innerHTML = `<div class="font-bold mb-1">${correct ? 'Correct!' : `Incorrect — Correct answer is ${item.ans}`}</div><div>${item.exp}</div>`;
+      } else {
+        fb.classList.add('hidden');
+      }
+
+      $('prev-btn').disabled = state.currentIdx === 0;
+      $('next-btn').disabled = state.currentIdx === list.length - 1;
+    }
+
+    function renderNavigator() {
+      const list = getFilteredQuestions();
+      $('nav-count').textContent = `${list.length} items`;
+      const grid = $('nav-grid');
+      grid.innerHTML = '';
+
+      list.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        const isCurrent = idx === state.currentIdx;
+        const userAns = state.answers[item.id];
+        const isFlagged = state.flagged.has(item.id);
+
+        let cls = 'h-9 rounded-lg text-xs font-bold transition flex items-center justify-center ';
+        if (isCurrent) {
+          cls += 'bg-sky-600 text-white shadow-sm ';
+        } else if (userAns) {
+          if (state.mode === 'practice') {
+            cls += userAns === item.ans ? 'bg-emerald-500 text-white ' : 'bg-rose-500 text-white ';
+          } else {
+            cls += 'bg-teal-500 text-white ';
+          }
+        } else {
+          cls += 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 ';
+        }
+        if (isFlagged) cls += 'ring-2 ring-amber-400 ring-offset-1 dark:ring-offset-slate-900 ';
+
+        btn.className = cls;
+        btn.textContent = item.id;
+        btn.addEventListener('click', () => {
+          state.currentIdx = idx;
+          renderQuestion();
+          renderNavigator();
+        });
+        grid.appendChild(btn);
+      });
+    }
+
+    function updateProgress() {
+      const total = state.activeQuestions.length;
+      const answered = state.activeQuestions.filter(q => state.answers[q.id]).length;
+      const pct = total ? Math.round((answered / total) * 100) : 0;
+      $('progress-text').textContent = `Answered ${answered} of ${total}`;
+      $('progress-pct').textContent = `${pct}%`;
+      $('progress-bar').style.width = `${pct}%`;
+    }
+
+    $('flag-btn').addEventListener('click', () => {
+      const item = getFilteredQuestions()[state.currentIdx];
+      if (!item) return;
+      if (state.flagged.has(item.id)) state.flagged.delete(item.id);
+      else state.flagged.add(item.id);
+      renderQuestion();
+      renderNavigator();
+    });
+
+    $('prev-btn').addEventListener('click', () => {
+      if (state.currentIdx > 0) {
+        state.currentIdx--;
+        renderQuestion();
+        renderNavigator();
+      }
+    });
+
+    $('next-btn').addEventListener('click', () => {
+      const list = getFilteredQuestions();
+      if (state.currentIdx < list.length - 1) {
+        state.currentIdx++;
+        renderQuestion();
+        renderNavigator();
+      }
+    });
+
+    $('submit-btn').addEventListener('click', () => {
+      const total = state.activeQuestions.length;
+      const answered = state.activeQuestions.filter(q => state.answers[q.id]).length;
+      const left = total - answered;
+      $('confirm-text').textContent = left > 0
+        ? `You have ${left} unanswered question${left > 1 ? 's' : ''} out of ${total}. Are you sure you want to submit now?`
+        : `All ${total} questions are answered. Ready to view your score and detailed review?`;
+      $('confirm-modal').classList.remove('hidden');
+    });
+
+    $('cancel-submit').addEventListener('click', () => $('confirm-modal').classList.add('hidden'));
+    $('confirm-submit').addEventListener('click', () => {
+      $('confirm-modal').classList.add('hidden');
+      finishExam();
+    });
+
+    function finishExam() {
+      state.submitted = true;
+      clearInterval(state.timerInterval);
+      $('quiz-screen').classList.add('hidden');
+      $('header-mode-btn').classList.add('hidden');
+      $('results-screen').classList.remove('hidden');
+
+      const total = state.activeQuestions.length;
+      const correct = state.activeQuestions.filter(q => state.answers[q.id] === q.ans).length;
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+
+      $('results-heading').textContent = `${MODELS[state.selectedModel].name} Results Summary`;
+      $('score-fraction').textContent = `${correct}/${total}`;
+      $('score-percent').textContent = `${pct}%`;
+      $('time-spent').textContent = formatTime(state.elapsedSeconds);
+
+      let grade = 'Needs Review', badgeCls = 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300';
+      if (pct >= 85) { grade = 'Pass · Excellent (A)'; badgeCls = 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'; }
+      else if (pct >= 75) { grade = 'Pass · Very Good (B)'; badgeCls = 'bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300'; }
+      else if (pct >= 65) { grade = 'Pass · Good (C)'; badgeCls = 'bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300'; }
+      else if (pct >= 50) { grade = 'Pass (D)'; badgeCls = 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300'; }
+
+      const badge = $('grade-badge');
+      badge.className = `inline-flex items-center px-3 py-1 rounded-full text-xs font-bold mb-3 ${badgeCls}`;
+      badge.textContent = grade;
+
+      const wrongCount = state.activeQuestions.filter(q => state.answers[q.id] !== q.ans).length;
+      $('results-subtitle').textContent = `${correct} correct · ${wrongCount} incorrect/unanswered · ${state.flagged.size} flagged`;
+      $('retry-wrong-btn').disabled = wrongCount === 0;
+
+      const bGrid = $('breakdown-grid');
+      bGrid.innerHTML = '';
+      SECTIONS.slice(1).forEach(sec => {
+        const qs = state.activeQuestions.filter(q => q.section === sec.id);
+        if (!qs.length) return;
+        const c = qs.filter(q => state.answers[q.id] === q.ans).length;
+        const p = Math.round((c / qs.length) * 100);
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700';
+        card.innerHTML = `
+          <div class="flex items-center justify-between text-xs font-semibold mb-2">
+            <span>${sec.short}</span>
+            <span class="text-sky-600 dark:text-sky-400">${c}/${qs.length} (${p}%)</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-sky-600 to-teal-500 rounded-full" style="width:${p}%"></div>
+          </div>
+        `;
+        bGrid.appendChild(card);
+      });
+
+      state.reviewFilter = 'all';
+      updateReviewFilterButtons();
+      renderReviewList();
+    }
+
+    function updateReviewFilterButtons() {
+      document.querySelectorAll('.review-filter-btn').forEach(btn => {
+        const active = btn.dataset.review === state.reviewFilter;
+        btn.className = active
+          ? 'review-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-sky-600 text-white'
+          : 'review-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300';
+      });
+    }
+
+    document.querySelectorAll('.review-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.reviewFilter = btn.dataset.review;
+        updateReviewFilterButtons();
+        renderReviewList();
+      });
+    });
+
+    function renderReviewList() {
+      const container = $('review-list');
+      container.innerHTML = '';
+      let list = state.activeQuestions;
+      if (state.reviewFilter === 'wrong') list = list.filter(q => state.answers[q.id] !== q.ans);
+      if (state.reviewFilter === 'flagged') list = list.filter(q => state.flagged.has(q.id));
+
+      if (!list.length) {
+        container.innerHTML = `<div class="text-center py-8 text-sm text-slate-500 dark:text-slate-400">No questions match this filter.</div>`;
+        return;
+      }
+
+      list.forEach(item => {
+        const userAns = state.answers[item.id];
+        const correct = userAns === item.ans;
+        const card = document.createElement('div');
+        card.className = `p-4 rounded-2xl border ${
+          correct
+            ? 'border-emerald-200 dark:border-emerald-800/60 bg-emerald-50/40 dark:bg-emerald-900/10'
+            : 'border-rose-200 dark:border-rose-800/60 bg-rose-50/40 dark:bg-rose-900/10'
+        }`;
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold text-slate-600 dark:text-slate-300">Q${item.id} · ${item.section.toUpperCase()}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
+              correct ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'
+            }">${correct ? 'Correct' : userAns ? 'Wrong' : 'Unanswered'}</span>
+          </div>
+          <p class="text-sm font-semibold mb-2">${item.q}</p>
+          <div class="text-xs space-y-1 text-slate-700 dark:text-slate-300">
+            <div><strong>Your answer:</strong> ${userAns ? `${userAns}) ${item.options[userAns]}` : '—'}</div>
+            <div><strong>Correct answer:</strong> ${item.ans}) ${item.options[item.ans]}</div>
+            <div class="text-slate-600 dark:text-slate-400 pt-1"><strong>Explanation:</strong> ${item.exp}</div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    $('retake-btn').addEventListener('click', () => {
+      launchModel(MODELS[state.selectedModel].questions);
+    });
+
+    $('retry-wrong-btn').addEventListener('click', () => {
+      const wrongs = state.activeQuestions.filter(q => state.answers[q.id] !== q.ans);
+      if (!wrongs.length) return;
+      launchModel(wrongs);
+    });
+  </script>
+</body>
+</html>
